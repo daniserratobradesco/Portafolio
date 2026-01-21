@@ -1,0 +1,25 @@
+import pandas as pd
+
+# Dimensión de tiempo (diaria)
+fecha_inicio = "2024-01-01"
+fecha_fin = "2024-12-31"
+
+dim_tiempo = pd.DataFrame({
+    "fecha": pd.date_range(start=fecha_inicio, end=fecha_fin, freq="D")
+})
+
+# Columnas típicas
+dim_tiempo["anio"] = dim_tiempo["fecha"].dt.year
+dim_tiempo["mes"] = dim_tiempo["fecha"].dt.month
+dim_tiempo["dia"] = dim_tiempo["fecha"].dt.day
+dim_tiempo["dia_semana"] = dim_tiempo["fecha"].dt.dayofweek + 1  # 1=Lunes
+dim_tiempo["nombre_mes"] = dim_tiempo["fecha"].dt.strftime("%B")
+
+# Cross join con df
+df["key"] = 1
+dim_tiempo["key"] = 1
+
+df_cross = df.merge(dim_tiempo, on="key").drop(columns="key")
+
+# Ejemplo: ver las primeras filas con cuenta y fecha
+print(df_cross[["cuenta", "fecha"]].head())
